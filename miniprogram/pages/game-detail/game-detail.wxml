@@ -1,0 +1,82 @@
+<!--pages/game-detail/game-detail.wxml-->
+<view class="container">
+  <view wx:if="{{game}}">
+    <!-- 头部信息 -->
+    <view class="detail-header">
+      <view class="detail-title">{{game.name}}</view>
+      <view class="detail-meta">
+        <view class="meta-item">
+          <icon type="group" size="16" color="white" class="meta-icon"/>
+          <text>{{game.players}}</text>
+        </view>
+        <view class="meta-item">
+          <icon type="clock" size="16" color="white" class="meta-icon"/>
+          <text>{{game.duration}}</text>
+        </view>
+        <view class="meta-item">
+          <icon type="info" size="16" color="white" class="meta-icon"/>
+          <text>{{game.difficulty}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 游戏描述 -->
+    <view class="detail-section">
+      <view class="section-title">游戏简介</view>
+      <view class="section-content">{{game.description}}</view>
+    </view>
+    
+    <!-- 游戏规则 -->
+    <view class="detail-section">
+      <view class="section-title">游戏规则</view>
+      <view class="section-content">
+        <view class="rule-list">
+          <view class="rule-item" wx:for="{{rules}}" wx:key="*this">
+            <text>{{item}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 所需道具 -->
+    <view class="detail-section">
+      <view class="section-title">所需道具</view>
+      <view class="section-content">
+        <view class="material-list">
+          <view class="material-item" wx:for="{{game.materials}}" wx:key="*this">
+            {{item}}
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 游戏技巧 -->
+    <view class="detail-section" wx:if="{{game.tips}}">
+      <view class="section-title">游戏技巧</view>
+      <view class="section-content">{{game.tips}}</view>
+    </view>
+    
+    <!-- 游戏标签 -->
+    <view class="detail-section">
+      <view class="section-title">游戏标签</view>
+      <view class="section-content">
+        <view class="game-tags">
+          <view class="tag" wx:for="{{game.tags}}" wx:key="*this">{{item}}</view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 操作按钮 -->
+    <view class="action-buttons">
+      <button class="primary-btn" bindtap="shareGame">
+        <icon type="share" size="20" color="#fff"/>
+        <text>分享给朋友</text>
+      </button>
+    </view>
+  </view>
+  
+  <!-- 加载状态 -->
+  <view wx:else class="loading">
+    <text>加载中...</text>
+  </view>
+</view>

@@ -1,0 +1,70 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <icon type="search" size="20" color="#94a3b8" class="search-icon"/>
+    <input class="search-input" placeholder="搜索游戏名称..." bindinput="onSearch"/>
+  </view>
+  
+  <!-- 分类网格 -->
+  <view class="section">
+    <view class="section-title">游戏分类</view>
+    <view class="category-grid">
+      <view class="category-item" wx:for="{{categories}}" wx:key="id" bindtap="goToCategory" data-id="{{item.id}}">
+        <text class="category-icon">{{item.icon}}</text>
+        <text class="category-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 热门游戏 -->
+  <view class="section">
+    <view class="section-title">热门游戏</view>
+    <view class="game-card" wx:for="{{hotGames}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+      <view class="game-header">
+        <text class="game-name">{{item.name}}</text>
+        <text class="game-category">{{item.categoryName}}</text>
+      </view>
+      
+      <view class="game-meta">
+        <view class="meta-item">
+          <icon type="group" size="14" color="#64748b" class="meta-icon"/>
+          <text>{{item.players}}</text>
+        </view>
+        <view class="meta-item">
+          <icon type="clock" size="14" color="#64748b" class="meta-icon"/>
+          <text>{{item.duration}}</text>
+        </view>
+        <view class="meta-item">
+          <icon type="info" size="14" color="#64748b" class="meta-icon"/>
+          <text>{{item.difficulty}}</text>
+        </view>
+      </view>
+      
+      <view class="game-desc">{{item.description}}</view>
+      
+      <view class="game-tags">
+        <view class="tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 最近添加 -->
+  <view class="section">
+    <view class="section-title">最近添加</view>
+    <view wx:if="{{recentGames.length > 0}}">
+      <view class="list-item" wx:for="{{recentGames}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+        <text class="list-icon">🎲</text>
+        <view class="list-content">
+          <text class="list-title">{{item.name}}</text>
+          <text class="list-desc">{{item.categoryName}} · {{item.players}}</text>
+        </view>
+        <icon type="right" size="16" color="#94a3b8"/>
+      </view>
+    </view>
+    <view wx:else class="empty-state">
+      <text class="empty-icon">🎮</text>
+      <text class="empty-text">暂无游戏数据</text>
+    </view>
+  </view>
+</view>

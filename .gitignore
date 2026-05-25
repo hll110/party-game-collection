@@ -1,6 +1,94 @@
+# Python
 __pycache__/
 *.py[cod]
+*.pyo
+*.pyd
+.Python
 venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Environment
 .env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Database
 *.db
+*.sqlite3
+*.sqlite
+
+# Logs
 *.log
+logs/
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# WeChat Mini-Program
+miniprogram/miniprogram_npm/
+miniprogram/node_modules/
+miniprogram/miniprogram_npm/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Docker
+.docker/
+docker-compose.override.yml
+
+# Backup
+*.bak
+*.backup
+*.zip
+*.tar.gz
+
+# Temporary
+tmp/
+temp/
+*.tmp
+
+# Project specific
+*.pid
+*.seed
+*.gz
+
+# Editor directories and files
+.idea
+.vscode
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Other
+*.tgz
+.yarn-integrity
+.cache
+.next
+.nuxt
+.dist
+.serverless
+*.local
