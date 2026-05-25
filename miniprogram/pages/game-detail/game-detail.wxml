@@ -66,6 +66,19 @@
       </view>
     </view>
     
+    <!-- 相关推荐 -->
+    <view class="detail-section" wx:if="{{relatedGames.length > 0}}">
+      <view class="section-title">相关推荐</view>
+      <view class="section-content">
+        <view class="related-games">
+          <view class="related-game-item" wx:for="{{relatedGames}}" wx:key="id" bindtap="goToRelatedGame" data-id="{{item.id}}">
+            <text class="related-game-name">{{item.name}}</text>
+            <text class="related-game-category">{{item.categoryName}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    
     <!-- 操作按钮 -->
     <view class="action-buttons">
       <button class="primary-btn" bindtap="shareGame">

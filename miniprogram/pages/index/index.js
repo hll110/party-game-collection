@@ -6,7 +6,8 @@ Page({
     categories: [],
     hotGames: [],
     recentGames: [],
-    searchKey: ''
+    searchKey: '',
+    allGames: []
   },
 
   onLoad: function () {
@@ -56,11 +57,14 @@ Page({
       };
     });
     
+    // 保存所有游戏
+    this.setData({ allGames: processedGames });
+    
     // 按热度排序（这里简单使用ID倒序，实际可以有热度字段）
-    const hotGames = [...processedGames].sort((a, b) => b.id - a.id).slice(0, 3);
+    const hotGames = [...processedGames].sort((a, b) => b.id - a.id).slice(0, 6);
     
     // 最近添加的游戏
-    const recentGames = [...processedGames].sort((a, b) => b.id - a.id).slice(0, 5);
+    const recentGames = [...processedGames].sort((a, b) => b.id - a.id).slice(0, 10);
     
     this.setData({
       hotGames: hotGames,
@@ -100,6 +104,21 @@ Page({
     const gameId = e.currentTarget.dataset.id;
     wx.navigateTo({
       url: `/pages/game-detail/game-detail?id=${gameId}`
+    });
+  },
+
+  // 查看全部游戏
+  viewAllGames: function() {
+    wx.switchTab({
+      url: '/pages/category/category'
+    });
+  },
+
+  // 查看分类游戏
+  viewCategoryGames: function(e) {
+    const categoryId = e.currentTarget.dataset.id;
+    wx.switchTab({
+      url: `/pages/category/category?categoryId=${categoryId}`
     });
   },
 

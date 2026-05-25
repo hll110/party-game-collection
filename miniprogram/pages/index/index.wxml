@@ -3,68 +3,122 @@
   <!-- 搜索栏 -->
   <view class="search-bar">
     <icon type="search" size="20" color="#94a3b8" class="search-icon"/>
-    <input class="search-input" placeholder="搜索游戏名称..." bindinput="onSearch"/>
+    <input class="search-input" placeholder="搜索游戏名称、描述、标签..." bindinput="onSearch"/>
+  </view>
+  
+  <!-- 统计信息 -->
+  <view class="stats-card">
+    <view class="stats-item">
+      <text class="stats-number">{{allGames.length}}</text>
+      <text class="stats-label">游戏总数</text>
+    </view>
+    <view class="stats-item">
+      <text class="stats-number">{{categories.length}}</text>
+      <text class="stats-label">游戏分类</text>
+    </view>
+    <view class="stats-item">
+      <text class="stats-number">100+</text>
+      <text class="stats-label">游戏规则</text>
+    </view>
   </view>
   
   <!-- 分类网格 -->
   <view class="section">
-    <view class="section-title">游戏分类</view>
+    <view class="section-header">
+      <text class="section-title">游戏分类</text>
+      <text class="section-more" bindtap="viewAllGames">查看全部 ></text>
+    </view>
     <view class="category-grid">
-      <view class="category-item" wx:for="{{categories}}" wx:key="id" bindtap="goToCategory" data-id="{{item.id}}">
+      <view class="category-item" wx:for="{{categories}}" wx:key="id" bindtap="viewCategoryGames" data-id="{{item.id}}">
         <text class="category-icon">{{item.icon}}</text>
         <text class="category-name">{{item.name}}</text>
+        <text class="category-count">{{item.count || 0}}个游戏</text>
       </view>
     </view>
   </view>
   
   <!-- 热门游戏 -->
   <view class="section">
-    <view class="section-title">热门游戏</view>
-    <view class="game-card" wx:for="{{hotGames}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
-      <view class="game-header">
-        <text class="game-name">{{item.name}}</text>
-        <text class="game-category">{{item.categoryName}}</text>
-      </view>
-      
-      <view class="game-meta">
-        <view class="meta-item">
-          <icon type="group" size="14" color="#64748b" class="meta-icon"/>
-          <text>{{item.players}}</text>
+    <view class="section-header">
+      <text class="section-title">🔥 热门游戏</text>
+      <text class="section-more" bindtap="viewAllGames">更多 ></text>
+    </view>
+    <view class="game-scroll">
+      <scroll-view scroll-x class="game-scroll-view">
+        <view class="game-scroll-list">
+          <view class="game-scroll-item" wx:for="{{hotGames}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+            <view class="game-scroll-card">
+              <view class="game-scroll-name">{{item.name}}</view>
+              <view class="game-scroll-category">{{item.categoryName}}</view>
+              <view class="game-scroll-players">{{item.players}}</view>
+            </view>
+          </view>
         </view>
-        <view class="meta-item">
-          <icon type="clock" size="14" color="#64748b" class="meta-icon"/>
-          <text>{{item.duration}}</text>
-        </view>
-        <view class="meta-item">
-          <icon type="info" size="14" color="#64748b" class="meta-icon"/>
-          <text>{{item.difficulty}}</text>
-        </view>
-      </view>
-      
-      <view class="game-desc">{{item.description}}</view>
-      
-      <view class="game-tags">
-        <view class="tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</view>
-      </view>
+      </scroll-view>
     </view>
   </view>
   
-  <!-- 最近添加 -->
+  <!-- 游戏列表 -->
   <view class="section">
-    <view class="section-title">最近添加</view>
+    <view class="section-header">
+      <text class="section-title">📋 最新游戏</text>
+      <text class="section-more" bindtap="viewAllGames">查看全部 ></text>
+    </view>
     <view wx:if="{{recentGames.length > 0}}">
-      <view class="list-item" wx:for="{{recentGames}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
-        <text class="list-icon">🎲</text>
-        <view class="list-content">
-          <text class="list-title">{{item.name}}</text>
-          <text class="list-desc">{{item.categoryName}} · {{item.players}}</text>
+      <view class="game-card" wx:for="{{recentGames}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+        <view class="game-header">
+          <text class="game-name">{{item.name}}</text>
+          <text class="game-category">{{item.categoryName}}</text>
         </view>
-        <icon type="right" size="16" color="#94a3b8"/>
+        
+        <view class="game-meta">
+          <view class="meta-item">
+            <icon type="group" size="14" color="#64748b" class="meta-icon"/>
+            <text>{{item.players}}</text>
+          </view>
+          <view class="meta-item">
+            <icon type="clock" size="14" color="#64748b" class="meta-icon"/>
+            <text>{{item.duration}}</text>
+          </view>
+          <view class="meta-item">
+            <icon type="info" size="14" color="#64748b" class="meta-icon"/>
+            <text>{{item.difficulty}}</text>
+          </view>
+        </view>
+        
+        <view class="game-desc">{{item.description}}</view>
+        
+        <view class="game-tags">
+          <view class="tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</view>
+        </view>
       </view>
     </view>
     <view wx:else class="empty-state">
       <text class="empty-icon">🎮</text>
       <text class="empty-text">暂无游戏数据</text>
+    </view>
+  </view>
+  
+  <!-- 快速导航 -->
+  <view class="quick-nav">
+    <view class="quick-nav-title">快速导航</view>
+    <view class="quick-nav-grid">
+      <view class="quick-nav-item" bindtap="goToDetail" data-id="1">
+        <text class="quick-nav-icon">🎲</text>
+        <text class="quick-nav-name">UNO</text>
+      </view>
+      <view class="quick-nav-item" bindtap="goToDetail" data-id="2">
+        <text class="quick-nav-icon">🐺</text>
+        <text class="quick-nav-name">狼人杀</text>
+      </view>
+      <view class="quick-nav-item" bindtap="goToDetail" data-id="11">
+        <text class="quick-nav-icon">🍺</text>
+        <text class="quick-nav-name">小姐牌</text>
+      </view>
+      <view class="quick-nav-item" bindtap="goToDetail" data-id="17">
+        <text class="quick-nav-icon">💬</text>
+        <text class="quick-nav-name">真心话</text>
+      </view>
     </view>
   </view>
 </view>

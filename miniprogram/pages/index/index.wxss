@@ -3,12 +3,177 @@
   margin-bottom: 40rpx;
 }
 
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding: 0 10rpx;
+}
+
 .section-title {
   font-size: 32rpx;
   font-weight: bold;
   color: #1e293b;
+}
+
+.section-more {
+  font-size: 26rpx;
+  color: #6366f1;
+}
+
+/* 统计卡片 */
+.stats-card {
+  display: flex;
+  justify-content: space-around;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  border-radius: 20rpx;
+  padding: 30rpx 20rpx;
+  margin-bottom: 30rpx;
+  color: white;
+}
+
+.stats-item {
+  text-align: center;
+}
+
+.stats-number {
+  display: block;
+  font-size: 40rpx;
+  font-weight: bold;
+  margin-bottom: 8rpx;
+}
+
+.stats-label {
+  font-size: 24rpx;
+  opacity: 0.9;
+}
+
+/* 分类网格 */
+.category-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.category-item {
+  width: calc(50% - 10rpx);
+  background: white;
+  border-radius: 16rpx;
+  padding: 30rpx 20rpx;
+  text-align: center;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+  position: relative;
+}
+
+.category-icon {
+  font-size: 60rpx;
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+.category-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #1e293b;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.category-count {
+  font-size: 24rpx;
+  color: #64748b;
+}
+
+/* 游戏滚动列表 */
+.game-scroll {
+  margin-bottom: 30rpx;
+}
+
+.game-scroll-view {
+  white-space: nowrap;
+}
+
+.game-scroll-list {
+  display: inline-flex;
+  gap: 20rpx;
+  padding: 10rpx 0;
+}
+
+.game-scroll-item {
+  display: inline-block;
+  width: 280rpx;
+}
+
+.game-scroll-card {
+  background: white;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  height: 100%;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.game-scroll-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #1e293b;
+  margin-bottom: 12rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.game-scroll-category {
+  font-size: 24rpx;
+  color: #6366f1;
+  background: #e0e7ff;
+  padding: 6rpx 12rpx;
+  border-radius: 12rpx;
+  display: inline-block;
+  margin-bottom: 12rpx;
+}
+
+.game-scroll-players {
+  font-size: 24rpx;
+  color: #64748b;
+}
+
+/* 快速导航 */
+.quick-nav {
+  background: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.quick-nav-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #1e293b;
   margin-bottom: 20rpx;
-  padding-left: 10rpx;
+}
+
+.quick-nav-grid {
+  display: flex;
+  justify-content: space-between;
+}
+
+.quick-nav-item {
+  text-align: center;
+  flex: 1;
+  padding: 16rpx;
+}
+
+.quick-nav-icon {
+  font-size: 50rpx;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.quick-nav-name {
+  font-size: 26rpx;
+  color: #475569;
 }
 
 /* 搜索结果高亮 */
@@ -51,5 +216,18 @@
 @media (max-width: 750rpx) {
   .category-item {
     width: 100%;
+  }
+  
+  .game-scroll-item {
+    width: 240rpx;
+  }
+  
+  .quick-nav-grid {
+    flex-wrap: wrap;
+  }
+  
+  .quick-nav-item {
+    width: 50%;
+    margin-bottom: 16rpx;
   }
 }

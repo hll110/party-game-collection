@@ -4,7 +4,8 @@ const app = getApp();
 Page({
   data: {
     game: null,
-    rules: []
+    rules: [],
+    relatedGames: []
   },
 
   onLoad: function (options) {
@@ -69,9 +70,22 @@ Page({
     // 解析规则文本为数组
     const rules = game.rules.split('\n').filter(rule => rule.trim());
     
+    // 获取相关推荐（同分类的其他游戏）
+    const relatedGames = games
+      .filter(g => g.categoryId === game.categoryId && g.id !== game.id)
+      .slice(0, 3)
+      .map(g => {
+        const cat = categories.find(c => c.id === g.categoryId);
+        return {
+          ...g,
+          categoryName: cat ? cat.name : '未分类'
+        };
+      });
+    
     this.setData({
       game: game,
-      rules: rules
+      rules: rules,
+      relatedGames: relatedGames
     });
     
     // 设置页面标题
@@ -91,6 +105,13 @@ Page({
     });
   },
 
+  goToRelatedGame: function(e) {
+    const gameId = e.currentTarget.dataset.id;
+    wx.redirectTo({
+      url: `/pages/game-detail/game-detail?id=${gameId}`
+    });
+  },
+
   onShareAppMessage: function () {
     const game = this.data.game;
     if (!game) {
@@ -103,7 +124,7 @@ Page({
     return {
       title: `${game.name} - 聚会游戏规则`,
       path: `/pages/game-detail/game-detail?id=${game.id}`,
-      imageUrl: '/images/share-bg.png' // 需要准备分享图片
+      imageUrl: '/images/share-bg.png'
     };
   },
 

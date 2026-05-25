@@ -50,9 +50,53 @@
   font-size: 26rpx;
 }
 
+/* 游戏统计 */
+.games-stats {
+  padding: 16rpx 30rpx;
+  background: white;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.games-stats-text {
+  font-size: 26rpx;
+  color: #64748b;
+}
+
 /* 游戏列表 */
 .game-list {
   margin-bottom: 30rpx;
+}
+
+/* 加载更多 */
+.load-more {
+  text-align: center;
+  padding: 30rpx;
+  color: #6366f1;
+  font-size: 28rpx;
+  background: white;
+  border-radius: 16rpx;
+  margin-top: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.loading {
+  text-align: center;
+  padding: 30rpx;
+  color: #94a3b8;
+  font-size: 28rpx;
+}
+
+.no-more {
+  text-align: center;
+  padding: 30rpx;
+  color: #94a3b8;
+  font-size: 28rpx;
+  background: white;
+  border-radius: 16rpx;
+  margin-top: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
 }
 
 /* 统计信息 */

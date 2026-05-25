@@ -18,6 +18,11 @@
     </scroll-view>
   </view>
   
+  <!-- 游戏统计 -->
+  <view class="games-stats">
+    <text class="games-stats-text">共 {{gamesCount}} 个游戏，已加载 {{filteredGames.length}} 个</text>
+  </view>
+  
   <!-- 游戏列表 -->
   <view class="game-list">
     <view wx:if="{{filteredGames.length > 0}}">
@@ -48,6 +53,19 @@
           <view class="tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</view>
         </view>
       </view>
+      
+      <!-- 加载更多 -->
+      <view class="load-more" wx:if="{{hasMore && !isLoading}}">
+        <text bindtap="loadMoreGames">加载更多游戏</text>
+      </view>
+      
+      <view class="loading" wx:if="{{isLoading}}">
+        <text>加载中...</text>
+      </view>
+      
+      <view class="no-more" wx:if="{{!hasMore && filteredGames.length > 0}}">
+        <text>已加载全部游戏</text>
+      </view>
     </view>
     
     <view wx:else class="empty-state">
@@ -68,7 +86,7 @@
     </view>
     <view class="stats-item">
       <text class="stats-number">{{newGamesCount}}</text>
-      <text class="stats-label">本周新增</text>
+      <text class="stats-label">最近新增</text>
     </view>
   </view>
 </view>

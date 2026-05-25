@@ -55,6 +55,36 @@
   font-weight: bold;
 }
 
+/* 相关推荐 */
+.related-games {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.related-game-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx;
+  background: #f8fafc;
+  border-radius: 12rpx;
+}
+
+.related-game-name {
+  font-size: 28rpx;
+  color: #1e293b;
+  font-weight: 500;
+}
+
+.related-game-category {
+  font-size: 24rpx;
+  color: #6366f1;
+  background: #e0e7ff;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+}
+
 /* 操作按钮区域 */
 .action-buttons {
   margin-top: 50rpx;
