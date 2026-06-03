@@ -1,0 +1,16 @@
+{
+  "description": "私有配置（勿提交敏感信息，可按本机环境调整）",
+  "miniprogramRoot": "miniprogram/",
+  "projectname": "party-game-collection",
+  "libVersion": "3.16.1",
+  "setting": {
+    "urlCheck": true,
+    "coverView": true,
+    "lazyloadPlaceholderEnable": false,
+    "skylineRenderEnable": false,
+    "preloadBackgroundData": false,
+    "autoAudits": false,
+    "showShadowRootInWxmlPanel": true,
+    "compileHotReLoad": true
+  }
+}

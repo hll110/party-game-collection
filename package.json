@@ -4,7 +4,9 @@
   "description": "聚会游戏库微信小程序 - 多人聚会游戏规则大全",
   "main": "miniprogram/app.js",
   "scripts": {
-    "dev": "echo \"请使用微信开发者工具打开项目\"",
+    "dev": "echo \"请使用微信开发者工具打开仓库根目录 party-game-collection\"",
+    "icons": "node scripts/generate-tab-icons.js",
+    "games": "node scripts/build-games-data.js",
     "build": "echo \"请使用微信开发者工具上传代码\"",
     "server": "cd server && python3 app.py",
     "start": "npm run server"

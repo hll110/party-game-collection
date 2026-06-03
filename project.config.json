@@ -1,48 +1,41 @@
 {
-  "description": "聚会游戏库小程序项目",
+  "description": "聚会游戏库 - 微信小程序（根目录打开，小程序代码在 miniprogram/）",
+  "miniprogramRoot": "miniprogram/",
+  "compileType": "miniprogram",
+  "appid": "wx3961e6adc4e8dbc0",
+  "projectname": "party-game-collection",
+  "libVersion": "3.5.5",
   "packOptions": {
     "ignore": [
-      {
-        "type": "file",
-        "value": ".gitignore"
-      }
-    ]
+      { "type": "folder", "value": "server" },
+      { "type": "file", "value": ".gitignore" },
+      { "type": "file", "value": "README.md" },
+      { "type": "file", "value": "package.json" },
+      { "type": "file", "value": "start.sh" },
+      { "type": "file", "value": "games_data.json" }
+    ],
+    "include": []
   },
   "setting": {
-    "bundle": false,
-    "userConfirmedBundleSwitch": false,
     "urlCheck": true,
-    "scopeDataCheck": false,
-    "coverView": true,
     "es6": true,
     "postcss": true,
-    "compileHotReLoad": false,
-    "lazyloadPlaceholderEnable": false,
-    "preloadBackgroundData": false,
     "minified": true,
-    "autoAudits": false,
-    "newFeature": false,
-    "uglifyFileName": false,
-    "uploadWithSourceMap": true,
-    "useIsolateContext": true,
-    "nodeModules": false,
     "enhance": true,
-    "showShadowRootInWxmlPanel": true,
-    "packNpmManually": false,
-    "packNpmRelationList": [],
-    "minifyWXSS": true,
-    "showES6CompileOption": false,
+    "coverView": true,
+    "compileHotReLoad": true,
     "minifyWXML": true,
+    "minifyWXSS": true,
+    "uglifyFileName": false,
+    "packNpmRelationList": [],
     "babelSetting": {
       "ignore": [],
       "disablePlugins": [],
       "outputPath": ""
-    }
+    },
+    "useCompilerPlugins": false
   },
-  "compileType": "miniprogram",
-  "libVersion": "2.19.4",
-  "appid": "wxxxxxxxxxxx", // 测试AppID，发布时需要替换为真实AppID
-  "projectname": "party-game-collection",
+  "simulatorPluginLibVersion": {},
   "condition": {},
   "editorSetting": {
     "tabIndent": "insertSpaces",

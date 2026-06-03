@@ -73,8 +73,9 @@ party-game-collection/
 │   │   └── game-detail/     # 详情页（规则、道具、技巧、推荐）
 │   ├── data/
 │   │   └── games.js         # 游戏数据模块（100个游戏）
+│   ├── config/env.js        # API 与环境配置
 │   ├── utils/               # 工具函数
-│   ├── images/              # 图标和分享图片
+│   ├── images/              # tabBar 与分享图（npm run icons 生成）
 │   ├── app.js               # 小程序入口（数据加载、API封装）
 │   ├── app.json             # 小程序配置
 │   └── app.wxss             # 全局样式
@@ -84,7 +85,8 @@ party-game-collection/
 │   ├── Dockerfile           # Docker配置
 │   └── ...
 ├── games_data.json           # 游戏数据源（100个游戏）
-├── project.config.json       # 微信项目配置
+├── project.config.json       # 微信项目配置（含 miniprogramRoot）
+├── scripts/                  # 构建脚本（如图标生成）
 ├── package.json              # 项目元数据
 ├── start.sh                  # 一键启动脚本
 └── README.md                 # 项目文档
@@ -104,9 +106,12 @@ cd server && python3 app.py
 
 ### 2. 配置微信小程序
 1. 下载 [微信开发者工具](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html)
-2. 导入项目：选择 `miniprogram` 目录
-3. AppID：测试可使用 `wxAppId`，发布需真实AppID
-4. 点击“编译”即可预览
+2. **导入项目：选择仓库根目录** `party-game-collection`（不要只选 `miniprogram` 子目录）
+3. 根目录的 `project.config.json` 已配置 `miniprogramRoot`，工具会自动识别 `miniprogram/app.json`
+4. 首次克隆若 tabBar 图标缺失，在根目录执行：`npm run icons`
+5. AppID：在 `project.config.json` 中填写你的小程序 AppID
+6. 开发阶段可在「详情 → 本地设置」关闭「不校验合法域名」
+7. 点击「编译」即可预览
 
 ### 3. 测试API
 ```bash
@@ -169,7 +174,7 @@ curl http://localhost:9090/api/stats
      "tags": ["标签列表"]
    }
    ```
-3. 运行 `python3 json_to_js.py` 更新小程序数据模块
+3. 运行 `npm run games` 从 `scripts/games-catalog.js` 生成数据（会自动合并 `scripts/game-icons.js` 中的专属图标）
 4. 重启后端服务
 
 ### 添加新分类

@@ -1,130 +1,140 @@
-// pages/index/index.js
-const app = getApp();
+const gameStore = require('../../utils/game-store.js');
+const nav = require('../../utils/nav.js');
+const { debounce } = require('../../utils/common.js');
+
+/** 底部快捷直达的人气游戏 */
+const QUICK_GAME_IDS = [1, 2, 11, 17, 8, 21, 26, 31];
 
 Page({
   data: {
+    loading: true,
     categories: [],
     hotGames: [],
     recentGames: [],
+    historyGames: [],
+    favoriteGames: [],
+    quickGames: [],
     searchKey: '',
-    allGames: []
+    searchFocus: false,
+    allGames: [],
+    totalCount: 0
   },
 
-  onLoad: function () {
-    this.setData({
-      categories: app.globalData.categories
-    });
-    
-    // 加载游戏数据
-    this.loadGames();
-    
-    // 设置数据加载回调
-    app.gamesLoadedCallback = (games) => {
-      this.processGames(games);
-    };
-  },
-
-  onShow: function () {
-    // 每次显示页面时刷新数据
-    if (app.globalData.games && app.globalData.games.length > 0) {
-      this.processGames(app.globalData.games);
+  onLoad() {
+    this._debouncedSearch = debounce((key) => this.applySearch(key), 280);
+    this._unsub = gameStore.subscribe(() => this.refresh());
+    if (!gameStore.isReady()) {
+      this.setData({ loading: true });
     }
   },
 
-  loadGames: function() {
-    if (app.globalData.games && app.globalData.games.length > 0) {
-      this.processGames(app.globalData.games);
-    } else {
-      // 数据尚未加载，等待回调
-      wx.showLoading({ title: '加载中...' });
-      setTimeout(() => {
-        wx.hideLoading();
-        if (app.globalData.games && app.globalData.games.length > 0) {
-          this.processGames(app.globalData.games);
-        }
-      }, 1000);
+  onUnload() {
+    if (this._unsub) this._unsub();
+  },
+
+  onShow() {
+    if (gameStore.isReady()) {
+      this.refreshHistoryAndFavorites();
     }
   },
 
-  processGames: function(games) {
-    // 为每个游戏添加分类名称
-    const categories = app.globalData.categories;
-    const processedGames = games.map(game => {
-      const category = categories.find(c => c.id === game.categoryId);
-      return {
-        ...game,
-        categoryName: category ? category.name : '未分类'
-      };
-    });
-    
-    // 保存所有游戏
-    this.setData({ allGames: processedGames });
-    
-    // 按热度排序（这里简单使用ID倒序，实际可以有热度字段）
-    const hotGames = [...processedGames].sort((a, b) => b.id - a.id).slice(0, 6);
-    
-    // 最近添加的游戏
-    const recentGames = [...processedGames].sort((a, b) => b.id - a.id).slice(0, 10);
-    
+  onPullDownRefresh() {
+    this.refresh();
+    wx.stopPullDownRefresh();
+  },
+
+  buildQuickGames() {
+    return QUICK_GAME_IDS.map((id) => gameStore.getGameById(id)).filter(Boolean);
+  },
+
+  refresh() {
+    if (!gameStore.isReady()) return;
+
+    const all = gameStore.getAllGames();
+    const searchKey = this.data.searchKey;
+    const list = searchKey ? gameStore.searchGames(searchKey) : all;
+
     this.setData({
-      hotGames: hotGames,
-      recentGames: recentGames
+      loading: false,
+      totalCount: all.length,
+      categories: gameStore.getCategories(),
+      allGames: list,
+      hotGames: gameStore.getHotGames(8),
+      recentGames: list.slice(0, 10),
+      quickGames: this.buildQuickGames()
     });
-    
+    this.refreshHistoryAndFavorites();
     wx.hideLoading();
   },
 
-  onSearch: function(e) {
-    const searchKey = e.detail.value.toLowerCase();
+  refreshHistoryAndFavorites() {
+    this.setData({
+      historyGames: gameStore.getHistoryGames(6),
+      favoriteGames: gameStore.getFavoriteGames().slice(0, 6)
+    });
+  },
+
+  onSearch(e) {
+    const searchKey = (e.detail.value || '').trim();
     this.setData({ searchKey });
-    
-    if (!searchKey) {
-      this.processGames(app.globalData.games);
+    this._debouncedSearch(searchKey);
+  },
+
+  applySearch(searchKey) {
+    if (!gameStore.isReady()) return;
+    const list = searchKey ? gameStore.searchGames(searchKey) : gameStore.getAllGames();
+    this.setData({
+      allGames: list,
+      recentGames: list.slice(0, 10)
+    });
+  },
+
+  onSearchFocus() {
+    this.setData({ searchFocus: true });
+  },
+
+  onSearchBlur() {
+    this.setData({ searchFocus: false });
+  },
+
+  clearSearch() {
+    this.setData({ searchKey: '' });
+    this.applySearch('');
+  },
+
+  onCardTouchStart(e) {
+    nav.preloadDetail(e.currentTarget.dataset.id);
+  },
+
+  pickRandomGame() {
+    const games = gameStore.getAllGames();
+    if (!games.length) {
+      wx.showToast({ title: '暂无游戏', icon: 'none' });
       return;
     }
-    
-    // 搜索过滤
-    const filteredGames = app.globalData.games.filter(game => 
-      game.name.toLowerCase().includes(searchKey) ||
-      game.description.toLowerCase().includes(searchKey) ||
-      game.tags.some(tag => tag.toLowerCase().includes(searchKey))
-    );
-    
-    this.processGames(filteredGames);
+    const game = games[Math.floor(Math.random() * games.length)];
+    nav.goGameDetail(game.id);
   },
 
-  goToCategory: function(e) {
-    const categoryId = e.currentTarget.dataset.id;
-    wx.switchTab({
-      url: `/pages/category/category?categoryId=${categoryId}`
-    });
+  goToDetail(e) {
+    nav.goGameDetail(e.currentTarget.dataset.id);
   },
 
-  goToDetail: function(e) {
-    const gameId = e.currentTarget.dataset.id;
-    wx.navigateTo({
-      url: `/pages/game-detail/game-detail?id=${gameId}`
-    });
+  viewAllGames() {
+    nav.goCategory(0);
   },
 
-  // 查看全部游戏
-  viewAllGames: function() {
-    wx.switchTab({
-      url: '/pages/category/category'
-    });
+  viewCategoryGames(e) {
+    nav.goCategory(e.currentTarget.dataset.id);
   },
 
-  // 查看分类游戏
-  viewCategoryGames: function(e) {
-    const categoryId = e.currentTarget.dataset.id;
-    wx.switchTab({
-      url: `/pages/category/category?categoryId=${categoryId}`
-    });
+  viewFavorites() {
+    nav.goFavorites();
   },
 
-  onShareAppMessage: function () {
+  onShareAppMessage() {
     return {
-      title: '聚会游戏库 - 多人游戏规则大全',
+      title: '聚会游戏库 - 派对必备游戏规则',
       path: '/pages/index/index'
     };
   }

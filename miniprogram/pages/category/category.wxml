@@ -1,92 +1,110 @@
-<!--pages/category/category.wxml-->
-<view class="container">
-  <!-- 分类筛选 -->
-  <view class="filter-section">
-    <view class="filter-title">游戏分类</view>
-    <scroll-view scroll-x class="filter-scroll">
-      <view class="filter-list">
-        <view class="filter-item {{activeCategory === 0 ? 'active' : ''}}" bindtap="filterAll">
-          <text class="filter-text">全部</text>
-        </view>
-        <view class="filter-item {{activeCategory === item.id ? 'active' : ''}}" 
-              wx:for="{{categories}}" wx:key="id" 
-              bindtap="filterByCategory" data-id="{{item.id}}">
-          <text class="filter-icon">{{item.icon}}</text>
-          <text class="filter-text">{{item.name}}</text>
-        </view>
+<view class="page category-page">
+  <view class="page-body">
+    <view class="search-wrap">
+      <view class="search-bar {{searchFocus ? 'search-bar--focus' : ''}}">
+        <text class="search-symbol">🔍</text>
+        <input
+          class="search-input"
+          placeholder="{{showFavoritesOnly ? '搜索收藏的游戏…' : '搜索游戏名称、标签…'}}"
+          value="{{searchKey}}"
+          bindinput="onSearch"
+          bindfocus="onSearchFocus"
+          bindblur="onSearchBlur"
+        />
+        <view wx:if="{{searchKey}}" class="search-clear pressable" bindtap="clearSearch">×</view>
       </view>
-    </scroll-view>
-  </view>
-  
-  <!-- 游戏统计 -->
-  <view class="games-stats">
-    <text class="games-stats-text">共 {{gamesCount}} 个游戏，已加载 {{filteredGames.length}} 个</text>
-  </view>
-  
-  <!-- 游戏列表 -->
-  <view class="game-list">
-    <view wx:if="{{filteredGames.length > 0}}">
-      <view class="game-card" wx:for="{{filteredGames}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
-        <view class="game-header">
-          <text class="game-name">{{item.name}}</text>
-          <text class="game-category">{{item.categoryName}}</text>
-        </view>
-        
-        <view class="game-meta">
-          <view class="meta-item">
-            <icon type="group" size="14" color="#64748b" class="meta-icon"/>
-            <text>{{item.players}}</text>
-          </view>
-          <view class="meta-item">
-            <icon type="clock" size="14" color="#64748b" class="meta-icon"/>
-            <text>{{item.duration}}</text>
-          </view>
-          <view class="meta-item">
-            <icon type="info" size="14" color="#64748b" class="meta-icon"/>
-            <text>{{item.difficulty}}</text>
+    </view>
+
+    <view class="filter-bar">
+      <scroll-view scroll-x class="filter-scroll" enhanced show-scrollbar="{{false}}">
+        <view class="filter-row">
+          <view
+            class="filter-chip {{!showFavoritesOnly && activeCategory === 0 ? 'filter-chip--active' : ''}} pressable"
+            bindtap="filterAll"
+          >全部</view>
+          <view
+            class="filter-chip {{showFavoritesOnly ? 'filter-chip--active' : ''}} pressable"
+            bindtap="filterFavorites"
+          >❤️ 收藏</view>
+          <view
+            class="filter-chip {{!showFavoritesOnly && activeCategory === item.id ? 'filter-chip--active' : ''}} pressable"
+            wx:for="{{categories}}"
+            wx:key="id"
+            bindtap="filterByCategory"
+            data-id="{{item.id}}"
+          >
+            <text class="filter-chip-icon">{{item.icon}}</text>
+            <text>{{item.name}}</text>
           </view>
         </view>
-        
-        <view class="game-desc">{{item.description}}</view>
-        
-        <view class="game-tags">
-          <view class="tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</view>
+      </scroll-view>
+    </view>
+
+    <!-- 排序 -->
+    <view class="sort-bar" wx:if="{{!showFavoritesOnly}}">
+      <text class="sort-label">排序</text>
+      <view class="sort-options">
+        <view
+          class="sort-chip {{sortBy === item.key ? 'sort-chip--active' : ''}} pressable"
+          wx:for="{{sortOptions}}"
+          wx:key="key"
+          bindtap="changeSort"
+          data-key="{{item.key}}"
+        >{{item.label}}</view>
+      </view>
+    </view>
+
+    <view class="list-summary">
+      <text wx:if="{{showFavoritesOnly}}">收藏</text>
+      <text wx:else>共 {{gamesCount}} 款</text>
+      <text class="list-summary-dot">·</text>
+      <text>当前 {{filteredGames.length}} 款</text>
+    </view>
+
+    <view class="skeleton-wrap" wx:if="{{loading}}">
+      <view class="skeleton-block skeleton-card" wx:for="{{[1,2,3,4]}}" wx:key="*this"></view>
+    </view>
+
+    <view class="game-list" wx:else>
+      <block wx:if="{{filteredGames.length > 0}}">
+        <view
+          class="game-card pressable"
+          wx:for="{{filteredGames}}"
+          wx:key="id"
+          bindtap="goToDetail"
+          bindtouchstart="onCardTouchStart"
+          data-id="{{item.id}}"
+        >
+          <view class="game-card-header">
+            <view class="game-card-icon" style="background: {{item.iconBg}};">{{item.icon}}</view>
+            <view class="game-card-main">
+              <view class="game-card-title-row">
+                <text class="game-name">{{item.name}}</text>
+                <text class="badge badge-{{item.difficultyLevel}}">{{item.difficulty}}</text>
+              </view>
+              <text class="badge badge-category">{{item.categoryName}}</text>
+            </view>
+          </view>
+          <view class="game-meta">
+            <view class="meta-chip"><text class="meta-chip-icon">👥</text><text>{{item.players}}</text></view>
+            <view class="meta-chip"><text class="meta-chip-icon">⏱</text><text>{{item.duration}}</text></view>
+          </view>
+          <view class="game-desc">{{item.description}}</view>
+          <view class="tag-list">
+            <text class="tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+          </view>
         </view>
+
+        <view class="load-more-btn pressable" wx:if="{{hasMore && !isLoading}}" bindtap="loadMoreGames">加载更多</view>
+        <view class="loading-hint" wx:if="{{isLoading}}">加载中…</view>
+        <view class="end-hint" wx:if="{{!hasMore && filteredGames.length > 0}}">— 已加载全部 —</view>
+      </block>
+
+      <view wx:else class="empty-state">
+        <view class="empty-illustration">{{showFavoritesOnly ? '❤️' : '🔍'}}</view>
+        <view class="empty-title">{{showFavoritesOnly ? '还没有收藏' : '暂无匹配游戏'}}</view>
+        <view class="empty-desc">{{showFavoritesOnly ? '在详情页点击收藏按钮即可添加' : '试试其他分类或清空搜索'}}</view>
       </view>
-      
-      <!-- 加载更多 -->
-      <view class="load-more" wx:if="{{hasMore && !isLoading}}">
-        <text bindtap="loadMoreGames">加载更多游戏</text>
-      </view>
-      
-      <view class="loading" wx:if="{{isLoading}}">
-        <text>加载中...</text>
-      </view>
-      
-      <view class="no-more" wx:if="{{!hasMore && filteredGames.length > 0}}">
-        <text>已加载全部游戏</text>
-      </view>
-    </view>
-    
-    <view wx:else class="empty-state">
-      <text class="empty-icon">🔍</text>
-      <text class="empty-text">该分类下暂无游戏</text>
-    </view>
-  </view>
-  
-  <!-- 统计信息 -->
-  <view class="stats-section">
-    <view class="stats-item">
-      <text class="stats-number">{{gamesCount}}</text>
-      <text class="stats-label">游戏总数</text>
-    </view>
-    <view class="stats-item">
-      <text class="stats-number">{{categories.length}}</text>
-      <text class="stats-label">游戏分类</text>
-    </view>
-    <view class="stats-item">
-      <text class="stats-number">{{newGamesCount}}</text>
-      <text class="stats-label">最近新增</text>
     </view>
   </view>
 </view>

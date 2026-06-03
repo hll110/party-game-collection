@@ -1,5 +1,6 @@
 {
   "usingComponents": {},
   "navigationBarTitleText": "游戏详情",
+  "navigationBarBackgroundColor": "#4f46e5",
   "enablePullDownRefresh": false
 }

@@ -1,4 +1,15 @@
 {
+  "lazyCodeLoading": "requiredComponents",
+  "preloadRule": {
+    "pages/index/index": {
+      "network": "all",
+      "packages": ["__APP__"]
+    },
+    "pages/category/category": {
+      "network": "all",
+      "packages": ["__APP__"]
+    }
+  },
   "pages": [
     "pages/index/index",
     "pages/category/category",
@@ -6,14 +17,16 @@
   ],
   "window": {
     "backgroundTextStyle": "light",
-    "navigationBarBackgroundColor": "#6366f1",
+    "navigationBarBackgroundColor": "#4f46e5",
     "navigationBarTitleText": "聚会游戏库",
-    "navigationBarTextStyle": "white"
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f1f5f9"
   },
   "tabBar": {
     "color": "#94a3b8",
-    "selectedColor": "#6366f1",
+    "selectedColor": "#4f46e5",
     "backgroundColor": "#ffffff",
+    "borderStyle": "white",
     "list": [
       {
         "pagePath": "pages/index/index",
@@ -34,5 +47,6 @@
       "desc": "用于获取位置信息（可选）"
     }
   },
-  "requiredPrivateInfos": []
+  "requiredPrivateInfos": [],
+  "sitemapLocation": "sitemap.json"
 }

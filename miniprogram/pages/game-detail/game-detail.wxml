@@ -1,95 +1,128 @@
-<!--pages/game-detail/game-detail.wxml-->
-<view class="container">
-  <view wx:if="{{game}}">
-    <!-- 头部信息 -->
-    <view class="detail-header">
+<view class="page detail-page" wx:if="{{game}}">
+  <!-- 顶部英雄区 -->
+  <view class="detail-hero">
+    <view class="detail-hero-bg"></view>
+    <view class="detail-hero-content">
+      <view class="detail-hero-top">
+        <view class="detail-emoji-wrap" style="background: {{game.iconBg}};">
+          <text class="detail-emoji">{{game.icon}}</text>
+        </view>
+        <view class="detail-fav-btn pressable" bindtap="toggleFavorite">
+          <text class="detail-fav-icon">{{isFavorite ? '❤️' : '🤍'}}</text>
+        </view>
+      </view>
       <view class="detail-title">{{game.name}}</view>
-      <view class="detail-meta">
-        <view class="meta-item">
-          <icon type="group" size="16" color="white" class="meta-icon"/>
+      <view class="detail-badges">
+        <text class="badge badge-category">{{game.categoryName}}</text>
+        <text class="badge badge-{{game.difficultyLevel}}">{{game.difficulty}}</text>
+      </view>
+      <view class="detail-meta-row">
+        <view class="detail-meta-item">
+          <text class="detail-meta-icon">👥</text>
           <text>{{game.players}}</text>
         </view>
-        <view class="meta-item">
-          <icon type="clock" size="16" color="white" class="meta-icon"/>
+        <view class="detail-meta-item">
+          <text class="detail-meta-icon">⏱</text>
           <text>{{game.duration}}</text>
         </view>
-        <view class="meta-item">
-          <icon type="info" size="16" color="white" class="meta-icon"/>
-          <text>{{game.difficulty}}</text>
-        </view>
       </view>
-    </view>
-    
-    <!-- 游戏描述 -->
-    <view class="detail-section">
-      <view class="section-title">游戏简介</view>
-      <view class="section-content">{{game.description}}</view>
-    </view>
-    
-    <!-- 游戏规则 -->
-    <view class="detail-section">
-      <view class="section-title">游戏规则</view>
-      <view class="section-content">
-        <view class="rule-list">
-          <view class="rule-item" wx:for="{{rules}}" wx:key="*this">
-            <text>{{item}}</text>
-          </view>
-        </view>
-      </view>
-    </view>
-    
-    <!-- 所需道具 -->
-    <view class="detail-section">
-      <view class="section-title">所需道具</view>
-      <view class="section-content">
-        <view class="material-list">
-          <view class="material-item" wx:for="{{game.materials}}" wx:key="*this">
-            {{item}}
-          </view>
-        </view>
-      </view>
-    </view>
-    
-    <!-- 游戏技巧 -->
-    <view class="detail-section" wx:if="{{game.tips}}">
-      <view class="section-title">游戏技巧</view>
-      <view class="section-content">{{game.tips}}</view>
-    </view>
-    
-    <!-- 游戏标签 -->
-    <view class="detail-section">
-      <view class="section-title">游戏标签</view>
-      <view class="section-content">
-        <view class="game-tags">
-          <view class="tag" wx:for="{{game.tags}}" wx:key="*this">{{item}}</view>
-        </view>
-      </view>
-    </view>
-    
-    <!-- 相关推荐 -->
-    <view class="detail-section" wx:if="{{relatedGames.length > 0}}">
-      <view class="section-title">相关推荐</view>
-      <view class="section-content">
-        <view class="related-games">
-          <view class="related-game-item" wx:for="{{relatedGames}}" wx:key="id" bindtap="goToRelatedGame" data-id="{{item.id}}">
-            <text class="related-game-name">{{item.name}}</text>
-            <text class="related-game-category">{{item.categoryName}}</text>
-          </view>
-        </view>
-      </view>
-    </view>
-    
-    <!-- 操作按钮 -->
-    <view class="action-buttons">
-      <button class="primary-btn" bindtap="shareGame">
-        <icon type="share" size="20" color="#fff"/>
-        <text>分享给朋友</text>
-      </button>
     </view>
   </view>
-  
-  <!-- 加载状态 -->
-  <view wx:else class="loading">
-    <text>加载中...</text>
+
+  <view class="detail-body">
+    <!-- 简介 -->
+    <view class="detail-block">
+      <view class="block-head">
+        <text class="block-icon">📖</text>
+        <text class="block-title">游戏简介</text>
+      </view>
+      <text class="block-text">{{game.description}}</text>
+    </view>
+
+    <!-- 规则 -->
+    <view class="detail-block">
+      <view class="block-head">
+        <text class="block-icon">📋</text>
+        <text class="block-title">游戏规则</text>
+      </view>
+      <view class="rule-steps">
+        <view class="rule-step" wx:for="{{rules}}" wx:key="index">
+          <view class="rule-step-num">{{index + 1}}</view>
+          <text class="rule-step-text">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 道具 -->
+    <view class="detail-block" wx:if="{{game.materials && game.materials.length}}">
+      <view class="block-head">
+        <text class="block-icon">🧰</text>
+        <text class="block-title">所需道具</text>
+      </view>
+      <view class="chip-row">
+        <text class="material-chip" wx:for="{{game.materials}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+
+    <!-- 技巧 -->
+    <view class="detail-block detail-block--tip" wx:if="{{game.tips}}">
+      <view class="block-head">
+        <text class="block-icon">💡</text>
+        <text class="block-title">小技巧</text>
+      </view>
+      <text class="block-text tip-text">{{game.tips}}</text>
+    </view>
+
+    <!-- 标签 -->
+    <view class="detail-block">
+      <view class="block-head">
+        <text class="block-icon">🏷</text>
+        <text class="block-title">标签</text>
+      </view>
+      <view class="tag-list">
+        <text class="tag" wx:for="{{game.tags}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+
+    <!-- 相关推荐 -->
+    <view class="detail-block" wx:if="{{relatedGames.length > 0}}">
+      <view class="block-head">
+        <text class="block-icon">✨</text>
+        <text class="block-title">同类型推荐</text>
+      </view>
+      <view class="related-list">
+        <view
+          class="related-card pressable"
+          wx:for="{{relatedGames}}"
+          wx:key="id"
+          bindtap="goToRelatedGame"
+          bindtouchstart="onRelatedTouchStart"
+          data-id="{{item.id}}"
+        >
+          <view class="related-icon" style="background: {{item.iconBg}};">{{item.icon}}</view>
+          <view class="related-info">
+            <text class="related-name">{{item.name}}</text>
+            <text class="related-meta">{{item.players}}</text>
+          </view>
+          <text class="related-arrow">›</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="detail-footer">
+    <button class="btn-secondary pressable" bindtap="copyRules">
+      <text>📋 复制规则</text>
+    </button>
+    <button class="btn-primary" open-type="share">
+      <text>分享</text>
+    </button>
+  </view>
+</view>
+
+<view class="page detail-loading" wx:else>
+  <view class="detail-skeleton">
+    <view class="skeleton-block skeleton-hero"></view>
+    <view class="skeleton-block skeleton-card" wx:for="{{[1,2,3]}}" wx:key="*this"></view>
   </view>
 </view>

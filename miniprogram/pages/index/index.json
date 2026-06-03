@@ -1,5 +1,7 @@
 {
   "usingComponents": {},
   "navigationBarTitleText": "聚会游戏库",
-  "enablePullDownRefresh": false
+  "navigationBarBackgroundColor": "#4f46e5",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
 }

@@ -1,5 +1,7 @@
 {
   "usingComponents": {},
   "navigationBarTitleText": "游戏分类",
-  "enablePullDownRefresh": true
+  "navigationBarBackgroundColor": "#4f46e5",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
 }
